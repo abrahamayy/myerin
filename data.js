@@ -3,7 +3,7 @@
 // Ganti isi di file ini untuk mengubah teks, karya, diary, dan foto.
 // ============================================================
 
-window.DATA = [
+window.DATA = {
   // Lagu latar. Taruh file mp3 di folder music/, lalu isi path-nya.
   // Kosongkan ("") untuk memakai nada lembut buatan browser.
   songUrl: "",
