@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="MYERIN - A little world of my own." />
+<title>MYERIN</title>
+<script>
+  // Terapkan mode gelap sebelum halaman tampil, supaya tidak ada kedipan terang.
+  (function () {
+    try {
+      if (localStorage.getItem('myerin-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: 'rgb(var(--c-bg) / <alpha-value>)',
+          primary: 'rgb(var(--c-primary) / <alpha-value>)',
+          secondary: 'rgb(var(--c-secondary) / <alpha-value>)',
+          accent: 'rgb(var(--c-accent) / <alpha-value>)',
+          ink: 'rgb(var(--c-ink) / <alpha-value>)',
+          surface: 'rgb(var(--c-surface) / <alpha-value>)',
+          border: 'rgb(var(--c-border) / <alpha-value>)'
+        },
+        fontFamily: {
+          heading: ['Nunito', 'sans-serif'],
+          body: ['"DM Sans"', 'sans-serif'],
+          pixel: ['"Press Start 2P"', 'monospace']
+        },
+        borderRadius: { card: '1.75rem', button: '9999px' }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script src="data.js"></script>
+<script src="db.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script type="text/babel" data-presets="react" src="admin.jsx"></script>
+<script type="text/babel" data-presets="react" src="app.jsx"></script>
+</body>
+</html>
