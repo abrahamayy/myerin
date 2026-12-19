@@ -759,7 +759,10 @@ function Testimoni() {
             <figure key={t.id} className="card tape p-9">
               <Pix art="heart" size={26} color="#719477" />
               <blockquote className="mt-5 font-heading text-xl font-extrabold leading-snug text-ink">&ldquo;{t.text}&rdquo;</blockquote>
-              <figcaption className="mt-6 text-sm font-extrabold text-accent">— {t.name}</figcaption>
+              <figcaption className="mt-6 text-sm font-extrabold text-accent">
+  — {t.name}
+  {t.date && <span className="block text-xs font-normal text-ink/50">{new Date(t.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+</figcaption>
             </figure>
           ))}
         </section>
