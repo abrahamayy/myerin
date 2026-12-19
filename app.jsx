@@ -876,7 +876,6 @@ function App() {
         Lewati ke konten
       </a>
       <Background />
-      <IntroScreen />
       <Nav view={view} />
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 pb-10 pt-12 outline-none md:pt-16">
         {page}
