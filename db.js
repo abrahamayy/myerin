@@ -20,7 +20,7 @@
       client.from('diary_posts').select('*').eq('status', 'published').eq('visibility', 'public').order('published_at', { ascending: false }),
       client.from('gallery').select('*').order('sort_order'),
       client.from('favorites').select('*').order('sort_order'),
-      client.from('guestbook').select('id, visitor_name, message').eq('approved', true).order('created_at', { ascending: false }).limit(20)
+      client.from('guestbook').select('id, visitor_name, message, created_at').eq('approved', true).order('created_at', { ascending: false }).limit(20)
     ]);
 
     if (!profileRes.error && profileRes.data) {
@@ -71,7 +71,12 @@
     }
 
     if (!guestRes.error) {
-      D.testimonials = guestRes.data.map((r) => ({ id: r.id, name: r.visitor_name, text: r.message }));
+      D.testimonials = guestRes.data.map((r) => ({
+        id: r.id,
+        name: r.visitor_name,
+        text: r.message,
+        date: r.created_at ? r.created_at.slice(0, 10) : ''
+      }));
     }
     return true;
   }
