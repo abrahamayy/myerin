@@ -858,7 +858,10 @@ function App() {
         }
       });
     }, { threshold: 0.12 });
-    targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
+        targets.forEach((t) => {
+      if (t.tagName === 'FIGURE') { t.classList.add('in'); return; }
+      t.classList.add('reveal'); io.observe(t);
+    });
     return () => io.disconnect();
    }, [view, version]);
 
