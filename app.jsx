@@ -822,11 +822,16 @@ function getView() {
 
 function App() {
   const [view, setView] = useState(getView());
-  const [, setVersion] = useState(0);
+  const [version, setVersion] = useState(0);
 
-  useEffect(() => {
-    if (window.DB) DB.loadContent().then(() => setVersion((v) => v + 1)).catch(() => {});
-  }, []);
+   useEffect(() => {
+    if (!window.DB) return;
+    const load = (tries = 2) =>
+      DB.loadContent()
+        .then(() => setVersion((v) => v + 1))
+        .catch(() => { if (tries > 1) setTimeout(() => load(tries - 1), 1500); });
+    load();
+  }, [view]);
 
   useEffect(() => {
     const onChange = () => setView(getView());
@@ -854,7 +859,7 @@ function App() {
     }, { threshold: 0.12 });
     targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
     return () => io.disconnect();
-  }, [view]);
+   }, [view, version]);
 
   let page;
   if (view === 'home') page = <Home />;
