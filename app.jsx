@@ -862,9 +862,6 @@ function App() {
       if (t.tagName === 'FIGURE' || t.offsetHeight > window.innerHeight * 0.8) { t.classList.add('in'); return; }
       t.classList.add('reveal'); io.observe(t);
     });
-      if (t.tagName === 'FIGURE') { t.classList.add('in'); return; }
-      t.classList.add('reveal'); io.observe(t);
-    });
     return () => io.disconnect();
    }, [view, version]);
 
