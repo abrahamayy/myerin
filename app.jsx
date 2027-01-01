@@ -752,6 +752,7 @@ function Testimoni() {
         <span className="eyebrow">~ testimoni ~</span>
         <h1 className="mt-6 font-heading text-6xl font-black text-ink md:text-7xl">Kata <span className="gradient-text">mereka</span></h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-ink/70">Pesan-pesan manis dari teman dan pengunjung.</p>
+                <p className="mt-3 text-sm font-extrabold text-accent">Total testimoni: {D.testimonials.length}</p>
       </header>
       {D.testimonials.length > 0 ? (
         <section className="grid gap-10 md:grid-cols-2">
